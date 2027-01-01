@@ -4,18 +4,20 @@ export interface ResearchLink {
 }
 
 export interface Publication {
-  id: string; // dùng cho link từ timeline ở Home, vd: /research#kse2025
+  id: string; // dùng cho link từ Journey, vd: #kse2025
   title: string;
   authors: string[]; // tên của bạn nên khớp với profile.name để in đậm
   venue: string;
   date: string;
-  image?: string; // chỉ dùng cho "featured" publications
+  image?: string;
   imageCredit?: string; // dòng ghi nguồn dưới hình
-  description?: string;
+  award?: string;
+  bibtex: string;
   links: ResearchLink[];
 }
 
-export const featuredResearch: Publication[] = [
+// Mới nhất lên đầu, bài first-author trước
+export const publications: Publication[] = [
   {
     id: 'kse2025',
     title: 'Local Focus, Global Coverage: A Hybrid Retrieval Architecture for Legal Text',
@@ -27,15 +29,24 @@ export const featuredResearch: Publication[] = [
       'Kiet Van Nguyen',
     ],
     venue: 'International Conference on Knowledge and System Engineering (IEEE KSE 2025)',
-    date: 'November 2025',
+    date: 'Nov 2025',
     image: '/research/alqac2025-architecture.png',
-    imageCredit: 'Figure from the paper, © 2025 IEEE',
-    description:
-      'Finds the Vietnamese law articles that answer a question. Local retrieval predicts the relevant law and searches inside it, global retrieval searches every law, and the two result lists are fused and reranked with a cross-encoder.',
+    imageCredit: '© 2025 IEEE',
     links: [
       { label: 'Paper', url: 'https://ieeexplore.ieee.org/document/11309639' },
       { label: 'Code', url: 'https://github.com/hieuhm2/alqac2025' },
     ],
+    award: 'Top 2, ALQAC 2025 legal document retrieval',
+    bibtex: `@inproceedings{huynh2025localfocus,
+  title     = {Local Focus, Global Coverage: A Hybrid Retrieval Architecture for Legal Text},
+  author    = {Huynh, Hieu M. and Nguyen, Lam M. H. and Pham, Thang Q. and Mai, Khang Huy and Van Nguyen, Kiet},
+  booktitle = {2025 17th International Conference on Knowledge and System Engineering (KSE)},
+  year      = {2025},
+  month     = nov,
+  publisher = {IEEE},
+  doi       = {10.1109/KSE68178.2025.11309639},
+  pages     = {1--6}
+}`,
   },
   {
     id: 'vlsp2025',
@@ -43,19 +54,25 @@ export const featuredResearch: Publication[] = [
       'Reading the Signs: A Graph-Based System for Multimodal Information Retrieval on Vietnamese Traffic Law',
     authors: ['Minh Hieu Huynh', 'An Nguyen Tran Khuong', 'Dai Phan Trong', 'Tin Van Huynh'],
     venue: 'International Workshop on Vietnamese Language and Speech Processing (VLSP 2025)',
-    date: 'October 2025',
-    image: '/research/vlsp25-overview.png', // Figure 1 trong paper
-    description:
-      'Given a road photo and a question, finds the traffic law articles that apply. Signs detected in the photo are matched to sign images in the law, then a breadth-first search over a graph of articles, images and tables collects the connected articles.',
+    date: 'Oct 2025',
+    image: '/research/vlsp25-signs.png', // Figure 2 trong paper
     links: [
       { label: 'Paper', url: 'https://aclanthology.org/2025.vlsp-1.49/' },
       { label: 'Code', url: 'https://github.com/hieuhm2/vlsp25' },
     ],
+    award: 'Top 2, VLSP 2025 multimodal legal retrieval',
+    bibtex: `@inproceedings{huynh-etal-2025-reading,
+  title     = {Reading the Signs: A Graph-Based System for Multimodal Information Retrieval on {V}ietnamese Traffic Law},
+  author    = {Huynh, Hieu Minh and Khuong, An Nguyen Tran and Trong, Dai Phan and Huynh, Tin Van},
+  booktitle = {Proceedings of the 11th International Workshop on {V}ietnamese Language and Speech Processing},
+  year      = {2025},
+  month     = oct,
+  address   = {Hanoi, Vietnam},
+  publisher = {Association for Computational Linguistics},
+  url       = {https://aclanthology.org/2025.vlsp-1.49/},
+  pages     = {410--417}
+}`,
   },
-];
-
-export const publications: Publication[] = [
-  ...featuredResearch,
   {
     id: 'soict2025',
     title: 'Tournament-Inspired Elimination Reranking for Multi-Modal Video Retrieval',
@@ -68,7 +85,17 @@ export const publications: Publication[] = [
     ],
     venue:
       'International Symposium on Information and Communication Technology (SOICT 2025), Springer CCIS vol. 2915',
-    date: 'August 2026',
+    date: 'Aug 2026',
     links: [{ label: 'Paper', url: 'https://doi.org/10.1007/978-981-92-2597-2_43' }],
+    bibtex: `@inproceedings{khuong2026tournament,
+  title     = {Tournament-Inspired Elimination Reranking for Multi-Modal Video Retrieval},
+  author    = {Khuong, An Nguyen Tran and Vu Minh, Hieu and Binh, Nguyen Le and Minh, Hieu Huynh and Trong, Dai Phan},
+  booktitle = {Information and Communication Technology},
+  year      = {2026},
+  month     = aug,
+  publisher = {Springer Nature Singapore},
+  doi       = {10.1007/978-981-92-2597-2_43},
+  pages     = {542--552}
+}`,
   },
 ];

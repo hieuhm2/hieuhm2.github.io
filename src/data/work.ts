@@ -1,7 +1,7 @@
 export interface TimelineEntry {
   role: string;
   org: string;
-  logo?: string; // đường dẫn ảnh logo trong public/, để trống nếu không có
+  logo: string; // đường dẫn ảnh logo trong public/
   dates: string;
   location: string;
   bullets: string[];
