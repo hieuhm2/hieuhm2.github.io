@@ -8,7 +8,7 @@ export interface Publication {
   title: string;
   authors: string[]; // tên của bạn nên khớp với profile.name để in đậm
   venue: string;
-  date: string;
+  date?: string;
   image?: string;
   imageCredit?: string; // dòng ghi nguồn dưới hình
   award?: string;
@@ -56,6 +56,7 @@ export const publications: Publication[] = [
     venue: 'International Workshop on Vietnamese Language and Speech Processing (VLSP 2025)',
     date: 'Oct 2025',
     image: '/research/vlsp25-signs.png', // Figure 2 trong paper
+    imageCredit: '© 2025 ACL, CC BY 4.0',
     links: [
       { label: 'Paper', url: 'https://aclanthology.org/2025.vlsp-1.49/' },
       { label: 'Code', url: 'https://github.com/hieuhm2/vlsp25' },
@@ -84,8 +85,9 @@ export const publications: Publication[] = [
       'Dai Phan Trong',
     ],
     venue:
-      'International Symposium on Information and Communication Technology (SOICT 2025), Springer CCIS vol. 2915',
-    date: 'Aug 2026',
+      'International Symposium on Information and Communication Technology (SOICT 2025). First published in CCIS vol. 2915, pp. 542–552, 2026, by Springer Nature', // câu ghi nguồn theo hợp đồng Springer
+    image: '/research/soict2025-rerank.png',
+    imageCredit: '© 2026 The Authors',
     links: [{ label: 'Paper', url: 'https://doi.org/10.1007/978-981-92-2597-2_43' }],
     bibtex: `@inproceedings{khuong2026tournament,
   title     = {Tournament-Inspired Elimination Reranking for Multi-Modal Video Retrieval},

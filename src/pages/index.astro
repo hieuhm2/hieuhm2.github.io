@@ -86,7 +86,8 @@ import { projects } from '../data/projects';
                 ))}
               </p>
               <p class="venue">
-                <em>{paper.venue}</em>, {paper.date}
+                <em>{paper.venue}</em>
+                {paper.date && `, ${paper.date}`}
               </p>
               {paper.award && <p class="award">{paper.award}</p>}
               <div class="links">
@@ -275,6 +276,9 @@ import { projects } from '../data/projects';
   }
 
   .credit {
+    display: block;
+    margin-top: 4px;
+    line-height: 1.4;
     font-size: 0.75rem;
     color: var(--color-text-muted);
   }

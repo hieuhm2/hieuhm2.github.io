@@ -12,7 +12,7 @@ export const journey: { year: string; items: JourneyItem[] }[] = [
     items: [
       { month: 'Aug', type: 'Education', text: 'Started M.Sc. in Computer Science at University of Science, VNU-HCM, by direct admission' },
       { month: 'Aug', type: 'Research', text: 'Video retrieval paper published in the SOICT 2025 proceedings', url: '#soict2025' },
-      { month: 'Jul', type: 'Work', text: 'Software Engineer at Zalo', url: '#experience' },
+      { month: 'Jul', type: 'Work', text: 'Promoted to Software Engineer at Zalo', url: '#experience' },
       { month: 'Mar', type: 'Education', text: 'Graduated from University of Information Technology, VNU-HCM, with a GPA of 9.18/10, top 3 of my major' },
     ],
   },
