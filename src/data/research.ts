@@ -85,7 +85,7 @@ export const publications: Publication[] = [
       'Dai Phan Trong',
     ],
     venue:
-      'International Symposium on Information and Communication Technology (SOICT 2025). First published in CCIS vol. 2915, pp. 542–552, 2026, by Springer Nature', // câu ghi nguồn theo hợp đồng Springer
+      'International Symposium on Information and Communication Technology (SOICT 2025). First published in CCIS vol. 2915, pp. 542-552, 2026, by Springer Nature', // câu ghi nguồn theo hợp đồng Springer
     image: '/research/soict2025-rerank.png',
     imageCredit: '© 2026 The Authors',
     links: [{ label: 'Paper', url: 'https://doi.org/10.1007/978-981-92-2597-2_43' }],

@@ -12,11 +12,11 @@ export const workExperience: TimelineEntry[] = [
     role: 'Software Engineer',
     org: 'Zalo (VNG Corporation)',
     logo: '/logos/zalo.svg',
-    dates: 'July 2026 – Present',
+    dates: 'July 2026 - Present',
     location: 'Ho Chi Minh City, Vietnam',
     bullets: [
       'Backend engineer on Zalo Video, a short-video social platform.',
-      'Cut broadcast time for 1M out-app push notifications from 105 to 20 minutes by making slow downstream calls concurrent, redesigning the Redis data layout to remove 7–10 round trips per user, and using BitSet for membership checks over 30M+ user sets.',
+      'Cut broadcast time for 1M out-app push notifications from 105 to 20 minutes by making slow downstream calls concurrent, redesigning the Redis data layout to remove 7-10 round trips per user, and using BitSet for membership checks over 30M+ user sets.',
       'Developed the backend for a 22-day in-app campaign on an event-driven stack (Java, Kafka, Redis, in-house NoSQL), reaching 141,000+ participants.',
       'Own an AI-driven API testing platform end to end. It runs LLM-generated tests on every staging deploy and gates promotion to production; the pilot covers 170+ APIs with 1,300+ test cases.',
       'Use Claude Code as the primary development tool.',

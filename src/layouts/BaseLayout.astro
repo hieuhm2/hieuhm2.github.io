@@ -8,8 +8,8 @@ interface Props {
   description?: string;
 }
 
-const { title, description = `${profile.name} — ${profile.title}` } = Astro.props;
-const pageTitle = title ? `${title} · ${profile.name}` : `${profile.name} — ${profile.title}`;
+const { title, description = `${profile.name} - ${profile.title}` } = Astro.props;
+const pageTitle = title ? `${title} · ${profile.name}` : `${profile.name} - ${profile.title}`;
 ---
 
 <!doctype html>
