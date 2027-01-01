@@ -37,17 +37,17 @@ export const publications: Publication[] = [
       { label: 'Code', url: 'https://github.com/hieuhm2/alqac2025' },
     ],
     award: 'Top 2, ALQAC 2025 legal document retrieval',
-    bibtex: `@inproceedings{huynh2025localfocus,
-  title     = {Local Focus, Global Coverage: A Hybrid Retrieval Architecture for Legal Text},
-  author    = {Huynh, Hieu M. and Nguyen, Lam M. H. and Pham, Thang Q. and Mai, Khang Huy and Van Nguyen, Kiet},
-  booktitle = {2025 17th International Conference on Knowledge and System Engineering (KSE)},
-  year      = {2025},
-  month     = nov,
-  address   = {Da Lat, Vietnam},
-  publisher = {IEEE},
-  doi       = {10.1109/KSE68178.2025.11309639},
-  pages     = {1--6}
-}`,
+    bibtex: `@INPROCEEDINGS{11309639,
+  author={Huynh, Hieu M. and Nguyen, Lam M. H. and Pham, Thang Q. and Mai, Khang Huy and Van Nguyen, Kiet},
+  booktitle={2025 17th International Conference on Knowledge and System Engineering (KSE)}, 
+  title={Local Focus, Global Coverage: A Hybrid Retrieval Architecture for Legal Text}, 
+  year={2025},
+  volume={},
+  number={},
+  pages={1-6},
+  keywords={Knowledge engineering;Accuracy;Law;Semantic search;Large language models;Pipelines;Knowledge graphs;Systems engineering and theory;Question answering (information retrieval);Cognition;ALQAC2025;Legal Document Retrieval;Legal Question Answering;Large Language Model},
+  doi={10.1109/KSE68178.2025.11309639}}
+`,
   },
   {
     id: 'vlsp2025',
@@ -91,18 +91,29 @@ export const publications: Publication[] = [
     image: '/research/soict2025-rerank.png',
     imageCredit: '© 2026 The Authors',
     links: [{ label: 'Paper', url: 'https://doi.org/10.1007/978-981-92-2597-2_43' }],
-    bibtex: `@inproceedings{khuong2026tournament,
-  title     = {Tournament-Inspired Elimination Reranking for Multi-Modal Video Retrieval},
-  author    = {Khuong, An Nguyen Tran and Vu Minh, Hieu and Binh, Nguyen Le and Minh, Hieu Huynh and Trong, Dai Phan},
-  booktitle = {Information and Communication Technology},
-  series    = {Communications in Computer and Information Science},
-  volume    = {2915},
-  year      = {2026},
-  month     = aug,
-  address   = {Singapore},
-  publisher = {Springer Nature Singapore},
-  doi       = {10.1007/978-981-92-2597-2_43},
-  pages     = {542--552}
-}`,
+    bibtex: `
+@InProceedings{10.1007/978-981-92-2597-2_43,
+author="Khuong, An Nguyen Tran
+and Vu Minh, Hieu
+and Binh, Nguyen Le
+and Minh, Hieu Huynh
+and Trong, Dai Phan",
+editor="Buntine, Wray
+and Fjeld, Morten
+and Sch{\"o}ffmann, Klaus
+and Tran The, Truyen
+and Tran, Minh-Triet
+and Binh, Huynh Thi Thanh
+and Dam, Tuan",
+title="Tournament-Inspired Elimination Reranking for Multi-Modal Video Retrieval",
+booktitle="Information and Communication Technology",
+year="2027",
+publisher="Springer Nature Singapore",
+address="Singapore",
+pages="542--552",
+abstract="This paper presents a novel multi-modal video retrieval framework designed to enable efficient and accurate content discovery across large-scale video datasets. The system integrates multiple vision--language models to enhance semantic alignment between textual queries and video content. A key contribution is a double-elimination reranking mechanism inspired by tournament structures, which improves recall and ranking stability through multi-stage candidate evaluation. The framework employs a three-tier storage architecture comprising Milvus for vector similarity search, Elasticsearch for hybrid lexical--semantic retrieval, and MongoDB for metadata management. Reciprocal Rank Fusion is used to combine results from multiple encoders, while post-retrieval reasoning with Gemini is applied to answer user queries and align frames with corresponding events. Demonstrated in the Ho Chi Minh City AI Challenge 2025, our team chmod+x achieved a score of 81.59/88 in the Preliminary Round.",
+isbn="978-981-92-2597-2"
+}
+`,
   },
 ];
