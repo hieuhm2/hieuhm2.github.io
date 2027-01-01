@@ -9,10 +9,10 @@ export interface TimelineEntry {
 
 export const workExperience: TimelineEntry[] = [
   {
-    role: 'Software Engineer',
+    role: 'Software Engineer (promoted July 2026)',
     org: 'Zalo (VNG Corporation)',
     logo: '/logos/zalo.svg',
-    dates: 'July 2026 - Present',
+    dates: 'September 2025 - Present',
     location: 'Ho Chi Minh City, Vietnam',
     bullets: [
       'Backend engineer on Zalo Video, a short-video social platform.',
