@@ -1,0 +1,127 @@
+---
+import type { TimelineEntry } from '../data/work';
+
+interface Props {
+  entries: TimelineEntry[];
+}
+
+const { entries } = Astro.props;
+---
+
+<ol class="timeline">
+  {
+    entries.map((entry) => (
+      <li class="timeline-item">
+        <span class="timeline-node" aria-hidden="true" />
+        <div class="card timeline-card">
+          <div class="timeline-header">
+            {entry.logo ? (
+              <img class="timeline-logo" src={entry.logo} alt={`${entry.org} logo`} />
+            ) : (
+              <div class="timeline-logo timeline-logo-placeholder" aria-hidden="true" />
+            )}
+            <div>
+              <p class="timeline-role">{entry.role}</p>
+              <p class="timeline-org">{entry.org}</p>
+              <p class="muted timeline-meta">
+                {entry.dates} &middot; {entry.location}
+              </p>
+            </div>
+          </div>
+          {entry.bullets.length > 0 && (
+            <ul class="timeline-bullets">
+              {entry.bullets.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-left: 32px;
+  }
+
+  .timeline-item:not(:last-child) {
+    padding-bottom: 28px;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 22px;
+    bottom: -28px;
+    width: 2px;
+    background: var(--color-border);
+  }
+
+  .timeline-item:last-child::before {
+    display: none;
+  }
+
+  .timeline-node {
+    position: absolute;
+    left: 0;
+    top: 20px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid var(--color-link);
+    background: var(--color-bg);
+  }
+
+  .timeline-header {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .timeline-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .timeline-logo-placeholder {
+    background: var(--color-bg-subtle);
+    border: 1px solid var(--color-border);
+  }
+
+  .timeline-role {
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .timeline-org {
+    margin: 2px 0 0;
+  }
+
+  .timeline-meta {
+    margin: 4px 0 0;
+    font-size: 0.9rem;
+  }
+
+  .timeline-bullets {
+    margin: 14px 0 0;
+    padding-left: 1.2em;
+  }
+
+  .timeline-bullets li:not(:last-child) {
+    margin-bottom: 4px;
+  }
+</style>

@@ -1,0 +1,190 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import Journey from '../components/Journey.astro';
+import { profile, interests, education } from '../data/profile';
+---
+
+<BaseLayout title="Home">
+  <section class="container section home-grid">
+    <aside class="profile-card">
+      <img class="avatar" src={profile.photo} alt={profile.name} />
+      <h1 class="profile-name">{profile.name}</h1>
+      <p class="muted">{profile.title}</p>
+      <a href={profile.universityUrl} class="profile-university">{profile.university}</a>
+      <div class="social-row">
+        {
+          profile.socialLinks.map((link) =>
+            link.icon === 'document' ? (
+              <a href={link.url} class="social-icon cv-icon" aria-label={link.label}>
+                CV
+              </a>
+            ) : (
+              <a href={link.url} class="social-icon" aria-label={link.label} target="_blank" rel="noopener noreferrer">
+                <Icon name={link.icon} size={18} />
+              </a>
+            )
+          )
+        }
+      </div>
+    </aside>
+
+    <div class="bio">
+      <p>
+        Hi, I'm <strong>{profile.name}</strong>, a backend engineer at Zalo and a master's student
+        in Computer Science at the <a href={profile.universityUrl}>{profile.university}</a>. At
+        work, I build event-driven systems for Zalo Video, a short-video social platform. I cut the
+        time to send 1M push notifications from 105 to 20 minutes.
+      </p>
+      <p>
+        My research is in information retrieval and question answering, mostly for Vietnamese legal
+        text. I'm the first author of papers at <a href="/research">IEEE KSE 2025 and VLSP 2025</a>,
+        and I led the teams that placed in the top 2 of two legal retrieval competitions in 2025.
+      </p>
+      <p>
+        Have a look at my <a href="/cv.pdf">CV</a>, or see my <a href="/work">work</a> and{' '}
+        <a href="/projects">projects</a>.
+      </p>
+
+      <div class="two-col">
+        <div>
+          <h2 class="subheading">Interests</h2>
+          <ul>
+            {interests.map((interest) => <li>{interest}</li>)}
+          </ul>
+        </div>
+        <div>
+          <h2 class="subheading">Education</h2>
+          <ul class="education-list">
+            {
+              education.map((e) => (
+                <li>
+                  <Icon name="graduation-cap" size={18} />
+                  <span>
+                    <span class="edu-degree">{e.degree}</span>
+                    <span class="muted edu-institution">{e.institution}</span>
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section journey-section">
+    <h2 class="page-header">Journey</h2>
+    <Journey />
+  </section>
+</BaseLayout>
+
+<style>
+  .home-grid {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 56px;
+  }
+
+  .profile-card {
+    text-align: center;
+  }
+
+  .avatar {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 20px;
+    background: var(--color-bg-subtle);
+  }
+
+  .profile-name {
+    font-size: 1.6rem;
+    margin: 0 0 4px;
+  }
+
+  .profile-university {
+    display: block;
+    margin-top: 4px;
+    font-weight: 500;
+  }
+
+  .social-row {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+
+  .social-icon {
+    color: var(--color-link);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cv-icon {
+    font-size: 0.8rem;
+    font-weight: 700;
+    border: 1.5px solid var(--color-link);
+    border-radius: 4px;
+    padding: 1px 6px;
+  }
+
+  .bio p {
+    margin: 0 0 1.1em;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 2.5rem;
+  }
+
+  .subheading {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 0 0 14px;
+  }
+
+  .education-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .education-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 16px;
+    color: var(--color-link);
+  }
+
+  .education-list li > span {
+    display: flex;
+    flex-direction: column;
+    color: var(--color-text);
+  }
+
+  .edu-institution {
+    font-size: 0.9rem;
+  }
+
+  .journey-section {
+    padding-top: 0;
+  }
+
+  @media (max-width: 800px) {
+    .home-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .two-col {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

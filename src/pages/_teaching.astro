@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Timeline from '../components/Timeline.astro';
+import { teachingExperience } from '../data/teaching';
+---
+
+<BaseLayout title="Teaching">
+  <section class="container section">
+    <h1 class="page-header">Teaching</h1>
+    <Timeline entries={teachingExperience} />
+  </section>
+</BaseLayout>

@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../data/profile';
+import { featuredResearch, publications } from '../data/research';
+---
+
+<BaseLayout title="Research">
+  <section class="container section">
+    <h1 class="page-header">Selected Research</h1>
+    <div class="featured-list">
+      {
+        featuredResearch.map((paper) => (
+          <article class="card featured-card" id={paper.id}>
+            <p class="authors">
+              {paper.authors.map((a, i) => (
+                <>
+                  {a === profile.name ? <strong>{a}</strong> : a}
+                  {i < paper.authors.length - 1 ? ', ' : ''}
+                </>
+              ))}
+            </p>
+            <p class="muted meta">
+              {paper.date} &middot; {paper.venue}
+            </p>
+            {paper.image && <img class="featured-image" src={paper.image} alt="" />}
+            {paper.imageCredit && <p class="muted image-credit">{paper.imageCredit}</p>}
+            <h2 class="paper-title">{paper.title}</h2>
+            {paper.description && <p>{paper.description}</p>}
+            <div class="tag-row">
+              {paper.links.map((link) => (
+                <a class="tag-btn" href={link.url}>
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container section section-subtle">
+    <h1 class="page-header">Research</h1>
+    <div class="pub-list">
+      {
+        publications.map((paper) => (
+          <article class="pub-item" id={featuredResearch.includes(paper) ? undefined : paper.id}>
+            <h3 class="pub-title">
+              <a href={paper.links[0]?.url ?? '#'}>{paper.title}</a>
+            </h3>
+            <p class="authors">
+              {paper.authors.map((a, i) => (
+                <>
+                  {a === profile.name ? <strong>{a}</strong> : a}
+                  {i < paper.authors.length - 1 ? ', ' : ''}
+                </>
+              ))}
+            </p>
+            <p class="muted meta">{paper.venue}</p>
+            <div class="tag-row">
+              {paper.links.map((link) => (
+                <a class="tag-btn" href={link.url}>
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .featured-list {
+    display: grid;
+    gap: 24px;
+  }
+
+  .featured-card {
+    max-width: 760px;
+  }
+
+  .authors {
+    margin: 0;
+  }
+
+  .meta {
+    margin: 2px 0 14px;
+    font-size: 0.9rem;
+  }
+
+  .featured-image {
+    width: 100%;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    border: 1px solid var(--color-border);
+  }
+
+  .image-credit {
+    margin: -8px 0 16px;
+    font-size: 0.75rem;
+  }
+
+  .paper-title {
+    font-size: 1.3rem;
+    margin: 0 0 10px;
+  }
+
+  .pub-list {
+    display: grid;
+    gap: 28px;
+  }
+
+  .pub-item {
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 24px;
+  }
+
+  .pub-item:last-child {
+    border-bottom: none;
+  }
+
+  .pub-title {
+    font-size: 1.1rem;
+    margin: 0 0 4px;
+  }
+</style>
